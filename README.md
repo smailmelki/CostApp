@@ -11,6 +11,7 @@
 ![C#](https://img.shields.io/badge/C%23-CSharp-239120?logo=csharp&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-EF_Core-003B57?logo=sqlite&logoColor=white)
 ![Platforms](https://img.shields.io/badge/Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows-blue)
+![Release](https://img.shields.io/github/v/release/smailmelki/CostApp?label=Latest%20Release)
 
 </div>
 
@@ -21,6 +22,17 @@
 **CostApp** هو تطبيق لإدارة مصاريف المشاريع، مطوّر باستخدام **C# و.NET MAUI**. يتيح لك إنشاء عدة مشاريع، وتحديد ميزانية لكل مشروع عند الحاجة، وتنظيم المصاريف ضمن تصنيفات، ثم متابعة إجمالي الإنفاق والمتبقي من الميزانية.
 
 التطبيق مصمم بواجهة عربية واتجاه **RTL**، ويستخدم **الدينار الجزائري (دج)** كعملة افتراضية. تُحفظ البيانات في قاعدة SQLite محلية على الجهاز، لذلك يمكن استخدام الوظائف الأساسية دون اتصال بالإنترنت، ولا يعتمد التطبيق على حساب أو خدمة سحابية.
+
+
+## 📦 أحدث إصدار
+
+**الإصدار الحالي: v1.0.3**
+
+- تحديث مكتبات SQLitePCLRaw إلى الإصدار **2.1.14**.
+- معالجة تنبيه الثغرة الأمنية المرتبط بإصدار SQLite السابق، والتحقق من خلو الحزم الحالية من التحذير الأمني عبر فحص NuGet.
+- استمرار حفظ بيانات المشاريع والمصاريف محليًا في SQLite.
+
+[⬇️ تنزيل CostApp v1.0.3 وأحدث ملف APK من صفحة الإصدارات](https://github.com/smailmelki/CostApp/releases/latest)
 
 ## ✨ المميزات
 
