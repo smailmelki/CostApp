@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CostApp.AboutPage"
+             Title="حول التطبيق"
+             FlowDirection="RightToLeft">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+            <Border Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 16" Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="frontapp.png" HeightRequest="110" WidthRequest="110"
+                           HorizontalOptions="Center" Aspect="AspectFit" />
+                    <Label Text="CostApp" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label Text="برنامج حساب التكاليف" FontSize="16" HorizontalTextAlignment="Center" />
+                    <Label x:Name="VersionLabel" Text="الإصدار المثبت"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="تحديث التطبيق" FontSize="20" FontAttributes="Bold" />
+            <Label Text="تحقق يدوياً من وجود إصدار جديد على GitHub. لن يتم إجراء أي اتصال عند تشغيل التطبيق."
+                   LineBreakMode="WordWrap" />
+            <Button x:Name="CheckUpdateButton" Text="التحقق من وجود تحديث"
+                    Clicked="CheckUpdateButton_Clicked" HeightRequest="50" CornerRadius="12"
+                    BackgroundColor="SteelBlue" TextColor="White" />
+            <ActivityIndicator x:Name="CheckActivity" IsVisible="False" IsRunning="False"
+                              HorizontalOptions="Center" />
+            <Label x:Name="StatusLabel" Text="اضغط على الزر للتحقق من الإصدار."
+                   HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
+            <Button x:Name="DownloadButton" Text="تنزيل التحديث" IsVisible="False"
+                    Clicked="DownloadButton_Clicked" HeightRequest="48" CornerRadius="12"
+                    BackgroundColor="SeaGreen" TextColor="White" />
+            <Button Text="صفحة المشروع على GitHub" Clicked="GithubButton_Clicked"
+                    BackgroundColor="Transparent" TextColor="SteelBlue" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
