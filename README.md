@@ -37,7 +37,7 @@
 - معالجة تنبيه الثغرة الأمنية المرتبط بإصدار SQLite السابق، والتحقق من خلو الحزم الحالية من التحذير الأمني عبر فحص NuGet.
 - استمرار حفظ بيانات المشاريع والمصاريف محليًا في SQLite.
 
-[⬇️ تنزيل CostApp v1.0.3 وأحدث ملف APK من صفحة الإصدارات](https://github.com/smailmelki/CostApp/releases/latest)
+[⬇️ تنزيل CostApp v1.0.5 وأحدث ملف APK من صفحة الإصدارات](https://github.com/smailmelki/CostApp/releases/latest)
 
 ## ✨ المميزات
 
