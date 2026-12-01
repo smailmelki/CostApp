@@ -6,7 +6,9 @@
     xmlns:local="clr-namespace:CostApp"
     x:DataType="local:AppShell"
     FlowDirection="LeftToRight"
-    Shell.FlyoutBehavior="Flyout"
+    FlyoutBehavior="Flyout"
+    FlyoutHeaderBehavior="Scroll"
+    FlyoutVerticalScrollMode="Auto"
     Title="CostApp">
     <Shell.FlyoutBackground>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -15,26 +17,47 @@
         </LinearGradientBrush>
     </Shell.FlyoutBackground>
     <Shell.FlyoutHeader>
-        <VerticalStackLayout Padding="20">
-            <Border Stroke="SlateGray" StrokeThickness="4" StrokeShape="RoundRectangle 20,0,0,20"
-                    Padding="6,4" Margin="5" HorizontalOptions="Center">
-                <Image Source="frontapp.png" WidthRequest="110" HeightRequest="100" Aspect="AspectFill"/>
-            </Border>
-            <Label Text="تطبيق تسجيل التكاليف" TextColor="Black" FontSize="14"
-                   FontAttributes="Bold" HorizontalOptions="Center"/>
+        <VerticalStackLayout x:Name="FlyoutHeaderContainer" Padding="16">
+            <StackLayout x:Name="HeaderContentLayout"
+                         Orientation="Vertical"
+                         Spacing="6"
+                         HorizontalOptions="Center">
+                <Border x:Name="HeaderLogoBorder"
+                        Stroke="SlateGray"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 20,0,0,20"
+                        Padding="6,4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Image x:Name="HeaderLogoImage"
+                           Source="frontapp.png"
+                           WidthRequest="100"
+                           HeightRequest="90"
+                           Aspect="AspectFill"/>
+                </Border>
+                <Label x:Name="HeaderTitleLabel"
+                       Text="تطبيق تسجيل التكاليف"
+                       TextColor="Black"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </StackLayout>
         </VerticalStackLayout>
     </Shell.FlyoutHeader>
+
     <ShellContent Title="الرئيسية" ContentTemplate="{DataTemplate local:MainPage}"
-                 Icon="home.png" Route="MainPage" />
+                  Icon="home.png" Route="MainPage" />
     <ShellContent Title="المشاريع" ContentTemplate="{DataTemplate local:ProjectsPage}"
-                 Icon="home.png" Route="ProjectsPage" />
+                  Icon="projects.png" Route="ProjectsPage" />
     <ShellContent Title="البحث والفلترة" ContentTemplate="{DataTemplate local:FilterPage}"
-                 Icon="filter.png" Route="FilterPage" />
+                  Icon="filter.png" Route="FilterPage" />
     <ShellContent Title="حول التطبيق" ContentTemplate="{DataTemplate local:AboutPage}"
-                 Icon="home.png" Route="AboutPage" />
+                  Icon="about.png" Route="AboutPage" />
+
     <Shell.FlyoutFooter>
-        <VerticalStackLayout>
-            <HorizontalStackLayout HorizontalOptions="Center" Margin="10">
+        <VerticalStackLayout x:Name="FlyoutFooterContainer" Padding="8,4">
+            <HorizontalStackLayout x:Name="ThemeSwitchRow" HorizontalOptions="Center" Margin="6">
                 <Label Text="داكن" TextColor="Black" VerticalOptions="Center" Margin="5,0,0,0"
                        Padding="0,0,10,0"/>
                 <Switch IsToggled="{Binding IsLightMode}" Toggled="OnThemeSwitchToggled"
@@ -42,8 +65,12 @@
                 <Label Text="فاتح" TextColor="Black" VerticalOptions="Center" Margin="0,0,5,0"
                        Padding="0,0,10,0"/>
             </HorizontalStackLayout>
-            <Label Text="** Developed by Smail Melki **" TextColor="Black"
-                   HorizontalOptions="Center" Margin="10"/>
+            <Label x:Name="FooterCreditLabel"
+                   Text="** Developed by Smail Melki **"
+                   TextColor="Black"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   Margin="0,2,0,8"/>
         </VerticalStackLayout>
     </Shell.FlyoutFooter>
 </Shell>
